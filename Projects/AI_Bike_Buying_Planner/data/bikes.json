@@ -1,0 +1,33 @@
+
+[
+    {
+        "id": 1,
+        "name": "KTM Duke 390",
+        "brand": "KTM",
+        "category": "Naked Street",
+        "price": 340000,
+        "condition": "New",
+        "mileage": 28,
+        "engine_cc": 399
+    },
+    {
+        "id": 2,
+        "name": "Himalayan 450",
+        "brand": "Royal Enfield",
+        "category": "Adventure",
+        "price": 310000,
+        "condition": "New",
+        "mileage": 30,
+        "engine_cc": 452
+    },
+    {
+        "id": 3,
+        "name": "Ninja 300",
+        "brand": "Kawasaki",
+        "category": "Sports",
+        "price": 320000,
+        "condition": "Used",
+        "mileage": 25,
+        "engine_cc": 296
+    }
+]
