@@ -9,3 +9,7 @@ python-dotenv
 tavily-python 
 requests 
 streamlit
+
+psycopg2-binary
+langchain-groq
+python-dotenv
