@@ -1,0 +1,4 @@
+Project Orion is an internal inventory automation tool built by the platform team.
+Daily syncs happen at 10:30 AM IST on weekdays.
+Deployment to staging runs automatically whenever a pull request is merged into the main branch.
+Production releases require approval from at least two maintainers and run on Thursdays at 4:00 PM IST.

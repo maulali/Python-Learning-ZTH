@@ -1,9 +1,3 @@
-'''
-# pip install langgraph langchain langchain-openai langchain-groq langchain-community langchain-tavily psycopg[binary] psycopg_pool python-dotenv tavily-python pip install requests streamlit
-
-# install PostgresSql and create database
-CREATE DATABASE langgraph_memory;  ( or open pgadmin4 and create database there )
-'''
 # LangGraph Multi-Agent Travel Booking System with Long-Term Memory
 
 # main.py
@@ -11,8 +5,8 @@ CREATE DATABASE langgraph_memory;  ( or open pgadmin4 and create database there 
 import os
 from typing import TypedDict, Annotated
 import operator
-
 import psycopg
+
 from langgraph.graph import StateGraph, START, END
 from langgraph.checkpoint.postgres import PostgresSaver
 from langchain_core.messages import (AnyMessage,HumanMessage,AIMessage,SystemMessage)
@@ -101,9 +95,7 @@ def final_agent(state: TravelState):
     {state['itinerary']}
     """
 
-    response = llm.invoke([
-        HumanMessage(content=final_prompt)
-    ])
+    response = llm.invoke([HumanMessage(content=final_prompt)])
 
     return {
         "messages": [response],
@@ -134,19 +126,13 @@ app = graph.compile(checkpointer=checkpointer)
 
 
 if __name__ == "__main__":
-    config = {
-        "configurable": {
-            "thread_id": "maulali_user"
-        }
-    }
+    config = {"configurable": {"thread_id": "maulali_user"}}
 
     user_input = input("Enter travel request: ")
 
     result = app.invoke(
         {
-            "messages": [
-                HumanMessage(content=user_input)
-            ],
+            "messages": [HumanMessage(content=user_input)],
             "user_query": user_input,
             "flight_results": "",
             "hotel_results": "",
