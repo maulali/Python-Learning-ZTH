@@ -13,3 +13,6 @@ streamlit
 psycopg2-binary
 langchain-groq
 python-dotenv
+
+python-multipart
+fastapi
