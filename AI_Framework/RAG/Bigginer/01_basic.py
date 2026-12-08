@@ -5,7 +5,7 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
 from langchain_groq import ChatGroq
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 load_dotenv()
@@ -68,9 +68,3 @@ while True:
     print("Question: ",user_input)
     print("Answer: ",answer)
     
-
-# if __name__ == "__main__":
-#     question = "When do production releases happen and who approves them?"
-#     answer = rag_chain.invoke(question)
-#     print("Question:", question)
-#     print("Answer:", answer)

@@ -1,0 +1,281 @@
+1. BM25(Best Matched) Keyword Search :
+
+ye user ke query se important keyword leta hi or DB me uska exact match karta hi or uska best answer user ko deta hi
+
+Ye kaise kam karta hi 
+
+1. TF(Term Frequency ) - Documents me keyword kitni baar aya hi 
+2. IDE(Inverse Document Frequency) - Key word kitna rear or common aya hi 
+3. DL(Document Length) - Document ka Length dekta hi 
+
+
+2. Sementic Search
+
+ye user ke query ka meaning samz kar documents me answer find karta hi 
+
+Example : A person can purchase a vehicle using monthly installments.
+user_query : How can I buy a bike by paying every month?
+
+Real-world use cases
+- PDF chatbot.
+- AI assistant.
+- Customer support chatbot.
+- Knowledge base search.
+
+
+3. Dense vs Sparse Retrieval
+
+Sparse:Sparse Retrieval mostly keyword-based search karta hai.
+
+Example : 
+Query: What is Django?
+Documents : Django is a Python web framework.
+
+Dense : Dense Retrieval embedding models use karta hai aur text ko dense numerical vectors mein convert karta hai.
+
+Example :
+Query:
+How can I create a website using Python?
+Documents : Django is a Python web framework.
+
+
+4. Hybrid  : Ye search me BM25+sementic search = hybrid search karta hi matlab keyword bhi leta hi or sentence ka meaning bhi samzta hi or hum uska weight bhi de sakte hi 
+
+  *  BM25 Python, Django, framework keywords search karega.
+  *  FAISS meaning ke basis par documents search karega.
+  *  Hybrid Search dono ke results combine karega.
+  *  Reciprocal Rank Fusion (RRF)
+
+Example : What is Python framework Django?
+
+
+Use cases
+- Banking document search.
+- Enterprise search.
+- E-commerce product search.
+- Research paper search.
+
+
+
+5. MMR Search (Maximum Marginal Relevance)
+
+ye duplicate and repeated words ko reduce karke another relevant docs retrive karta hi 
+
+Example : 
+    
+    * Python is used in ML.
+    * Python is used in AI.
+    * Python is used in Data science.    
+    * Django is used in Web developement.
+
+
+    k = Final documents
+    fetch_k = Candidate documents
+    lambda_mult	= Relevance/diversity balance
+
+
+User query:  Tell me about Python and its applications.
+
+
+Advantages : 
+
+    Similar duplicate chunks reduce kar sakta hai.
+    Diverse information provide karta hai.
+    Long PDF chatbot mein useful.
+
+
+
+6. Top-K Retrieval : Top k decide karta hi ki Retriever kitne docs return karega 
+
+Example : 
+   docs : 
+        * Python is used in  AI.           
+        * Python is used in  ML.
+        * Python is used in  DS.
+
+
+7. Similarity Score Threshold : Means jo user query se related hi to hum usko threshold dete hi in percentage to vo percentage ke according hi hum vo data deta hi 
+
+Example : 
+
+    Document	            Score	Result
+    1.Python programming	0.92	Accept
+    2.Python framework	    0.78	Accept
+    3.Machine Learning	    0.48	Reject
+    4.Cricket	            0.12	Reject
+
+    threshold : 70%
+    result : 2 answers dega only
+
+
+    Advantages
+    - Low-relevance results filter kar sakta hai.
+    - Irrelevant context reduce karne mein help karta hai.
+    - Better context selection.
+
+    Disadvantages
+    - Threshold high hone par useful documents miss ho sakte hain.
+    - Threshold low hone par irrelevant documents aa sakte hain.
+
+
+
+Module - 2 :
+
+
+1 . Query Rewriting : Query Rewrtting ye ek technique hi LLM user ke query ko rewrite ya improve    karta hi 
+
+Example :
+
+    user_query : tell me about python
+    improve_query : Information about Python programming language
+
+
+
+2. Multi-Query Retrival : Ye ek techniques hi jist LLM ek org query se multiple alternative search query generate karta hi 
+
+Example : 
+
+    Q : What is Python?
+
+    LLM ans :
+        Query 1: What is Python programming language?
+        Query 2: What are the features of Python?
+        Query 3: What are the applications of Python?
+        Query 4: Why is Python popular?
+
+
+3. Query Decomposition: 
+    Query Decomposition ek technique hai jisme complex user question ko multiple small, simple questions mein divide kiya jata hai.
+
+
+
+
+5. HyDE (Hypothetical Document Embeddings);
+
+    eska matlab hota hi pahle answer generate karenge fir us answer ke meaning relavant hum documents search karenge
+
+    Example : How Does Python Manage Memory? - 
+
+
+
+Module 3 :
+
+1. Reranking : matlab data retrieve karta hi fir usko user ke question ke according fir se usko evaluate karta hi or usko best order me present karta hi 
+
+Example :
+    step-1:
+    query : give me all names
+    answer : ali,sourabh,chetan etc
+
+    step-2
+    now previouse answer ko correct order me sort karke answer deta hi 
+
+
+2. Cross-Encoder vs Bi-Encode : 
+
+    1.Bi-Encoder : Ye hum user ke query or documents dono ke liye embeddings generate karta hi 
+        Example : Jo hum basically use karte hi
+
+        Flow : user_query -> embeddings -> documents -> embeddings
+
+    2. Cross-Coder : ye only ranking documents ka score hume deta hi jiska jada score ata hi vo hama most frequent answer hota hi 
+
+        Example : 
+            Enter question: What is the difference between Django and FastAPI?
+
+            Score: 2.0254
+            Document: Django is used in Web developement.
+
+            Score: -10.1397
+            Document: Python is used in Data science.
+
+            Score: -10.2605
+            Document: Python is used in ML.
+
+
+3. Contextual Compression :
+
+    only relevant documents ko retrived karna aur unneccessory docs ko remove karna is called as Contextual Compression
+
+    Example : 
+
+        - question : What is Django?
+        - answer :Django is a Python web framework.
+                It is used to build web applications.
+                Django follows the MVT architecture.
+                Python was created by Guido van Rossum.
+                Django provides an ORM for database operations.
+                Python supports multiple programming paradigms.
+
+
+        - Contextual Compression ke baad:
+            Django is a Python web framework.
+            It is used to build web applications.
+            Django follows the MVT architecture.
+            Django provides an ORM for database operations.
+
+
+4. Parent Document Retrieval : Search ke liye small chunks use karna, lekin final context ke liye un chunks ke original larger documents (parent documents) retrieve karna.
+
+    Example : Django is a Python web framework. It provides ORM, authentication, URL routing, middleware, and an admin panel. It follows the MVT architecture...
+
+    Chunks : 
+    
+        Chunk 1 : Django is a Python web framework.
+        Chunk 2 : Django provides ORM.
+        Chunk 3 : Django provides authentication.
+        Chunk 4 : Django follows MVT architecture.
+
+
+5. Metadata Filtering : 
+
+Documents ko unke additional information (metadata) ke basis par filter karna, phir relevant documents retrieve karna.
+
+Metadata ka example:
+- Category
+- Author
+- Date
+- Department
+- Document type
+- Location
+
+
+
+
+
+            
+
+        
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
