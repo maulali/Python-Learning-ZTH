@@ -1,0 +1,3 @@
+LangGraph uses StateGraph, nodes, edges, and checkpointers to manage stateful workflows.
+FAISS is an in-memory vector index useful for fast local similarity search.
+Chunk overlap keeps context from getting cut off between adjacent text chunks.
