@@ -31,4 +31,7 @@ print(soup.select("div.italic"))
 
 print(soup.find(id="italic"))
 
+
+soup = BeautifulSoup(r,'htm')
+
  

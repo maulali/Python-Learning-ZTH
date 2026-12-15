@@ -8,7 +8,6 @@ model = ChatGroq(model="openai/gpt-oss-20b")
 
 
 class Movie(BaseModel):
-    
     """A movie with details."""
     title: str = Field(description="The title of the movie")
     year: int = Field(description="The year the movie was released")
@@ -18,7 +17,6 @@ class Movie(BaseModel):
 
     
 sturcuted_output = model.with_structured_output(Movie)
-
 result = sturcuted_output.invoke("Provide details about the movie Matrix")
 
 

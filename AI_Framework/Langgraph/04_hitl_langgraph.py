@@ -21,12 +21,11 @@ def DraftMail(state:MailState)->MailState:
     
     if state.human_feedback:
         draft = model.invoke(f"""
-                             Rewrite this draft email for {state.query}
-                             You have generated this mail : {state.draft},
-                             Human feedack to apply : {state.human_feedback},
-                             
-                             
-                             """)
+        Rewrite this draft email for {state.query}
+        You have generated this mail : {state.draft},
+        Human feedack to apply : {state.human_feedback},
+        
+        """)
     else:
       
         draft = model.invoke(state.query).content
