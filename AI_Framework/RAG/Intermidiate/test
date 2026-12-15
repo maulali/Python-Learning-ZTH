@@ -242,6 +242,43 @@ Metadata ka example:
 
 
 
+#Orchestration
+
+AI agent Orchestration & Integration :
+    Yaha models ,apis ,tools ek sath kam karte hi isiko hum ai agent orchestration kahte hi 
+
+    Example : 
+        "Give me Splender bike current price and if price will down then info me "
+
+        steps : user_question_understand -> price api -> price -lega ->result analyze karega -> answer
+
+
+
+#MCP : MCP(model context protocol) different ai applications ko external system  se connect karta hi esko hi hum MCP bolte hi 
+
+
+
+#Tool Calling :
+    Eska matlab hota hi LLM question ko analyze karke q ke according tool ko call karta hi 
+
+
+
+#Agent Workflow : Agent workflow ka matlab hai multiple steps aur tools ko connect karke ek complete task perform karna.
+
+
+    Types of Agent Workflows:
+        - Sequential workflow
+        - Router workflow
+        - Parallel workflow
+        - Multi-agent workflow
+        - Supervisor workflow
+        - Hierarchical workflow
+
+        
+
+
+
+
 
             
 

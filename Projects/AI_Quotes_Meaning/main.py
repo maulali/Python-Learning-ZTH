@@ -1,68 +1,4 @@
-# from langchain_groq import ChatGroq
-# import requests
-# from bs4 import BeautifulSoup
-# from dotenv import load_dotenv
-# from typing import TypedDict
-# from pydantic import BaseModel
-# from langgraph.graph import StateGraph,START,END
-
-# load_dotenv()
-
-
-# class MainState(BaseModel):
-#     org_quote: str
-#     mean_quote:str
-#     auther:str
-#     auther_birth_date:str
-    
-# class QuoteList(BaseModel):
-#     item:list[MainState]
-
-
-# def web_data(state:MainState):
-#     url = "https://quotes.toscrape.com/"
-#     r = requests.get(url)
-
-#     soup = BeautifulSoup(r.text,'html.parser')
-
-#     scraped_data = []
-#     for quotes in soup.select('div.quote'):
-#         quote= quotes.get_text(strip=True)
-#         author = quotes.select_one("small.author")
-#         print(quotes.get_text(strip=True))
-#         print("*"*100)  
-#         print(author.get_text(strip=True))
-
-#         print("-"*100) 
-#         # scraped_data.append({'quotes':quote,'auther':author}) 
         
-#     return {
-#         'Quote'
-#     }
-    
-    
-
-# model = ChatGroq(model="openai/gpt-oss-20b")
-
-# prompt = f"""
-#     You are a helpful data-enrichment agent. 
-#     For each quote and author below:
-#     1. Provide the accurate meaning/translation of the quote in Hinglish (Devanagari script).
-#     2. Provide the exact birth date of the author.
-    
-#     Scraped_quotes:
-#     {scraped_data}
-# """
-
-
-# structured_output = model.with_structured_output(QuoteList)
-# response = structured_output.invoke(prompt)
-
-# print(response.content)
-
-    
-    
-    
 import os
 import requests
 from typing import TypedDict
@@ -91,7 +27,7 @@ class AgentState(TypedDict):
     raw_quotes: list[dict]
     final_result: QuoteList
 
-# 3. Node 1: Scrape the website
+
 def scraper_node(state: AgentState):
     print("Node 1: Scraping website...")
     response = requests.get(state["url"])
@@ -105,15 +41,13 @@ def scraper_node(state: AgentState):
         author = quote_block.find("small", class_="author").get_text(strip=True)
         scraped.append({"quote": text, "author": author})
         
-    # Update 'raw_quotes' in the shared state
     return {"raw_quotes": scraped}
 
-# 4. Node 2: Enrich data with Groq LLM
 def llm_node(state: AgentState):
     print("Node 2: Processing with Groq LLM...")
     llm = ChatGroq(model="openai/gpt-oss-20b")
     
-    # Automatically binds your Pydantic schema to Groq's JSON mode
+
     structured_llm = llm.with_structured_output(QuoteList)
     
     prompt = f"""
@@ -128,10 +62,8 @@ def llm_node(state: AgentState):
     
     result = structured_llm.invoke(prompt)
     
-    # Update 'final_result' in the shared state
     return {"final_result": result}
 
-# 5. Build and Compile the LangGraph Workflow
 builder = StateGraph(AgentState)
 
 builder.add_node("scraper", scraper_node)

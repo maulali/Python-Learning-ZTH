@@ -74,19 +74,6 @@ while True:
         print("\nGenerated SQL:")
         print(sql_query)
 
-        # # 6. Basic SQL validation
-        # clean_query = sql_query.rstrip(";").strip()
-
-        # if not clean_query.upper().startswith("SELECT "):
-        #     print("Only SELECT queries are allowed!")
-        #     continue
-
-        # if ";" in clean_query:
-        #     print("Multiple SQL statements are not allowed!")
-        #     continue
-
-        # 7. Execute SQL on PostgreSQL
-        
         # cursor.execute(clean_query)
         cursor.execute(sql_query)
 
